@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NusaRasa — Toko Online Produk Lokal</title>
+<meta name="description" content="NusaRasa: toko online modern untuk produk lokal — makanan, minuman, kerajinan, perawatan. Checkout mudah lewat WhatsApp.">
+<meta name="theme-color" content="#0e5f56">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e5f56'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23fff7e8' font-family='Georgia,serif'%3EN%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NusaRasa — Toko Online Produk Lokal">
+<meta property="og:description" content="Produk pilihan dari pengrajin & petani lokal. Checkout lewat WhatsApp.">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"NusaRasa","description":"Toko online produk lokal: makanan, minuman, kerajinan, perawatan.","currenciesAccepted":"IDR","paymentAccepted":"WhatsApp order","address":{"@type":"PostalAddress","addressLocality":"Yogyakarta","addressCountry":"ID"}}
+</script>
+<link rel="stylesheet" href="styles.css">
+<script>/* set theme before paint to avoid flash */
+try{var th=localStorage.getItem("nusarasa-theme");if(th)document.documentElement.dataset.theme=th;
+else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#catalog" data-i18n="skip">Lewati ke katalog</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="NusaRasa home"><span class="brand-mark" aria-hidden="true">N</span><span id="brandName">NusaRasa</span></a>
+  <div class="top-actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="id" class="lang-btn">ID</button>
+      <button type="button" data-lang="en" class="lang-btn">EN</button>
+      <button type="button" data-lang="ko" class="lang-btn">한국어</button>
+    </div>
+    <button type="button" id="musicBtn" class="icon-btn" aria-pressed="false" aria-label="Music">♪</button>
+    <button type="button" id="themeBtn" class="icon-btn" aria-label="Theme">◐</button>
+    <button type="button" id="cartBtn" class="icon-btn cart-top" aria-label="Cart">🛒<span id="cartCount" class="count" hidden>0</span></button>
+  </div>
+</header>
+<div id="nowPlaying" class="now-playing" hidden>
+  <span aria-hidden="true">♪</span> <span id="nowPlayingTitle"></span>
+  <button type="button" id="nextTrack" class="mini-btn" data-i18n="next">Berikutnya</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Dari pengrajin &amp; petani lokal</p>
+      <h1 id="heroTitle">Belanja produk lokal, checkout semudah chat.</h1>
+      <p id="heroTagline" class="lede"></p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-primary fx" data-i18n="shopNow">Belanja sekarang</a>
+        <a href="#about" class="btn btn-ghost fx" data-i18n="ourStory">Cerita kami</a>
+      </div>
+      <ul class="trust">
+        <li data-i18n="trust1">✓ Checkout WhatsApp</li>
+        <li data-i18n="trust2">✓ Tanpa akun &amp; kata sandi</li>
+        <li data-i18n="trust3">✓ Harga transparan</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="hero-blob"></div><div class="hero-card-art" id="heroArt"></div></div>
+  </section>
+
+  <section id="catalog" class="catalog" aria-labelledby="catalogTitle">
+    <h2 id="catalogTitle" data-i18n="catalog">Katalog</h2>
+    <div class="toolbar">
+      <label class="search"><span class="sr" data-i18n="search">Cari produk</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Cari produk…"></label>
+      <label class="sort"><span class="sr" data-i18n="sort">Urutkan</span>
+        <select id="sortSelect">
+          <option value="featured" data-i18n="sortFeatured">Unggulan</option>
+          <option value="price-asc" data-i18n="sortAsc">Harga: rendah → tinggi</option>
+          <option value="price-desc" data-i18n="sortDesc">Harga: tinggi → rendah</option>
+          <option value="name" data-i18n="sortName">Nama A–Z</option>
+        </select></label>
+    </div>
+    <div id="categoryTabs" class="tabs" role="tablist" aria-label="Categories"></div>
+    <div id="rails"></div>
+    <p id="emptyState" class="empty" hidden><span data-i18n="empty">Tidak ada produk yang cocok. Coba kata kunci lain.</span>
+      <button type="button" id="resetFilters" class="mini-btn fx" data-i18n="reset">Atur ulang filter</button></p>
+  </section>
+
+  <section id="about" class="about">
+    <h2 data-i18n="aboutTitle">Tentang toko ini</h2>
+    <p data-i18n="aboutBody">Kami toko kecil yang menjual produk buatan pengrajin dan petani di sekitar kami. Setiap pesanan masuk lewat WhatsApp supaya kami bisa memastikan stok dan ongkir secara personal — tanpa akun, tanpa kata sandi, tanpa ribet.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <strong id="footerName">NusaRasa</strong>
+    <p id="footerAddress"></p>
+  </div>
+  <nav aria-label="Contact">
+    <a id="footerWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="footerMail" href="#">Email</a>
+    <a id="footerIg" href="#" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+  <p class="fine" data-i18n="fine">Harga dalam Rupiah. Stok &amp; ongkir dikonfirmasi saat chat.</p>
+</footer>
+
+<button type="button" id="floatCart" class="float-cart fx" hidden>
+  <span aria-hidden="true">🛒</span> <span id="floatCartLabel"></span>
+</button>
+
+<dialog id="detailDialog" class="sheet" aria-labelledby="detailName">
+  <button type="button" class="close-btn" data-close aria-label="Close">✕</button>
+  <div class="detail-grid">
+    <div>
+      <div id="detailArt" class="detail-art"></div>
+      <div id="detailThumbs" class="thumbs" role="group" aria-label="Gallery"></div>
+    </div>
+    <div>
+      <h3 id="detailName"></h3>
+      <p id="detailDesc"></p>
+      <p class="price" id="detailPrice"></p>
+      <fieldset class="variants"><legend data-i18n="variant">Varian</legend><div id="detailVariants"></div></fieldset>
+      <div class="qty-row">
+        <span data-i18n="qty">Jumlah</span>
+        <div class="stepper">
+          <button type="button" id="qtyMinus" aria-label="-">−</button>
+          <output id="qtyValue" aria-live="polite">1</output>
+          <button type="button" id="qtyPlus" aria-label="+">+</button>
+        </div>
+      </div>
+      <button type="button" id="detailAdd" class="btn btn-primary fx wide" data-i18n="addCart">Tambah ke keranjang</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cartDialog" class="sheet cart-sheet" aria-labelledby="cartTitle">
+  <button type="button" class="close-btn" data-close aria-label="Close">✕</button>
+  <h3 id="cartTitle" data-i18n="cart">Keranjang</h3>
+  <div id="cartItems"></div>
+  <p id="cartEmpty" class="empty" data-i18n="cartEmpty">Keranjang kosong. Yuk lihat katalog.</p>
+  <div id="cartFooter" hidden>
+    <p class="total-row"><span data-i18n="total">Total</span> <strong id="cartTotal"></strong></p>
+    <label class="note-label"><span data-i18n="note">Catatan (opsional)</span>
+      <input id="orderNote" type="text" autocomplete="off"></label>
+    <button type="button" id="checkoutBtn" class="btn btn-wa fx wide" data-i18n="checkout">Checkout via WhatsApp</button>
+    <button type="button" id="clearCart" class="mini-btn" data-i18n="clear">Kosongkan keranjang</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="store.config.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
